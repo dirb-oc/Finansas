@@ -1,5 +1,5 @@
 import { ArrowUpRight, ArrowDownRight, TrendingUp, TrendingDown, Activity } from "lucide-react";
-import formatCOP, {formatDate} from "../../Services/utils";
+import formatCOP, { formatDate } from "../../Services/utils";
 import CashFlow from "./CashFlow";
 import "./ActivityAccount.css";
 
@@ -37,7 +37,9 @@ export default function ActivityAccount({ cuenta, onEditMovimiento, onCreateMovi
                         <h3>Movimientos</h3>
                     </div>
 
-                    <Activity size={21} onClick={() => onCreateMovimiento()} />
+                    <button className="button-active" onClick={onCreateMovimiento} >
+                        <Activity size={21} strokeWidth={2} />
+                    </button>
 
                 </div>
 
@@ -55,11 +57,11 @@ export default function ActivityAccount({ cuenta, onEditMovimiento, onCreateMovi
                                 <div
                                     key={mov.id}
                                     className="account-movement"
-                                    onClick={() => onEditMovimiento?.(mov) }
+                                    onClick={() => onEditMovimiento?.(mov)}
                                 >
 
-                                    <div className={`account-movement__icon ${ ingreso ? "income" : "expense" }`} >
-                                        {ingreso ? <ArrowUpRight size={21} /> : <ArrowDownRight size={21} /> }
+                                    <div className={`account-movement__icon ${ingreso ? "income" : "expense"}`} >
+                                        {ingreso ? <ArrowUpRight size={21} /> : <ArrowDownRight size={21} />}
                                     </div>
 
                                     <div className="account-movement__info">
@@ -73,7 +75,7 @@ export default function ActivityAccount({ cuenta, onEditMovimiento, onCreateMovi
                                     <div className="account-movement__date">{fecha}</div>
 
 
-                                    <strong className={`account-movement__amount ${ ingreso ? "income" : "expense"}`} >
+                                    <strong className={`account-movement__amount ${ingreso ? "income" : "expense"}`} >
                                         {ingreso ? "+" : "-"}
                                         {formatCOP(monto)}
                                     </strong>
@@ -97,7 +99,6 @@ export default function ActivityAccount({ cuenta, onEditMovimiento, onCreateMovi
             </div>
 
             {/* DISTRIBUCIÓN */}
-
             <div className="account-distribution">
                 <CashFlow data={cuenta.flujo_caja || []} />
             </div>

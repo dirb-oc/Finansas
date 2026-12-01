@@ -86,13 +86,17 @@ export default function CashFlow({ data = [] }) {
                 </div>
             </div>
 
+            <div className="cashflow-chart">
+
+
+
             {formattedData.length > 0 ? (
                 <ResponsiveContainer width="100%" height={270}>
                     <BarChart
                         data={formattedData}
                         margin={{ top: 10, right: 8, left: -12, bottom: 0 }}
                         barGap={5}
-                    >
+                        >
                         <CartesianGrid
                             strokeDasharray="3 3"
                             stroke="var(--border)"
@@ -102,23 +106,16 @@ export default function CashFlow({ data = [] }) {
                         <XAxis
                             dataKey="mes"
                             stroke="#94a3b8"
-                            tickLine={false}
-                            axisLine={false}
                             tick={{ fontSize: 12 }}
                         />
 
                         <YAxis
                             stroke="#94a3b8"
-                            tickLine={false}
-                            axisLine={false}
                             tick={{ fontSize: 11 }}
                             tickFormatter={formatCompactCOP}
-                        />
+                            />
 
-                        <Tooltip
-                            content={<CustomTooltip />}
-                            cursor={{ fill: "var(--bg-secondary)", opacity: 0.5 }}
-                        />
+                        <Tooltip content={<CustomTooltip />} />
 
                         <Bar
                             dataKey="ingresos"
@@ -142,6 +139,7 @@ export default function CashFlow({ data = [] }) {
                     <span>No hay movimientos para mostrar</span>
                 </div>
             )}
+            </div>
         </>
     );
 }

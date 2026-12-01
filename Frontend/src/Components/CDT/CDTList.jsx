@@ -67,7 +67,7 @@ export default function CDTList({ cdts = [] }) {
 
             <div className="cdt-section-heading">
                 <div>
-                    <h2>CDTs finalizados</h2>
+                    <h2>CDTs Finalizados</h2>
                     <p>Historial y rendimiento de tus inversiones</p>
                 </div>
 

@@ -44,7 +44,10 @@ export default function CreditCardPurchases({ compras = [], onCreate, onEditComp
                     <h3>Compras</h3>
                 </div>
 
-                <ShoppingCart onClick={onCreate} size={20} />
+
+                <button className="button-active" onClick={onCreate} >
+                    <ShoppingCart size={21} strokeWidth={2} />
+                </button>
 
             </div>
 

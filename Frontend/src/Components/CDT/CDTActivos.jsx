@@ -1,4 +1,4 @@
-import formatCOP, { formatExpiration } from "../../Services/utils";
+import formatCOP, { formatExpiration, formatPercentage } from "../../Services/utils";
 import { Plus } from "lucide-react";
 
 import "./CDTActivos.css";
@@ -14,7 +14,7 @@ export default function CDTActivos({ cdts = [], onCreate, onFinalizar }) {
 
             <div className="cdt-section-heading">
                 <div>
-                    <h2>CDTs activos</h2>
+                    <h2>CDTs Activos</h2>
                     <p>Seguimiento de tus inversiones actuales</p>
                 </div>
 
@@ -75,7 +75,7 @@ function CDTActivoCard({ cdt, onFinalizar }) {
 
                 <div className="cdt-progress-header">
                     <span>Progreso del CDT</span>
-                    <strong>{cdt.progreso}%</strong>
+                    <strong>{formatPercentage(cdt.progreso)}</strong>
                 </div>
 
                 <div className="cdt-progress-track">
@@ -86,7 +86,7 @@ function CDTActivoCard({ cdt, onFinalizar }) {
                 </div>
 
                 <div className="cdt-progress-footer">
-                    <span>{100 - cdt.progreso}% restante</span>
+                    <span>{formatPercentage(100 - cdt.progreso)} restante</span>
 
                     <strong className="cdt-expired">
                         {cdt.dias_restantes === 0

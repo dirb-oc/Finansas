@@ -250,6 +250,46 @@ h2 {
     margin-bottom: 25px;
 }
 
+.button-active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.button-active:hover {
+    color: var(--accent-blue);
+    background: color-mix(in srgb, var(--accent-blue) 10%, transparent);
+    border-color: var(--accent-blue);
+
+    transform: translateY(-2px);
+}
+
+.button-active:active {
+    transform: scale(0.94);
+}
+
+.button-active:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 3px;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1000px) {

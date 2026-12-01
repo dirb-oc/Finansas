@@ -1,19 +1,11 @@
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import formatCOP from "../../Services/utils";
+import formatCOP, { formatDate } from "../../Services/utils";
 import "./LastTransactions.css";
 
 export default function LastTransactions({ movimientos = [] }) {
 
-    const formatDate = (dateStr) => {
-        const date = new Date(dateStr);
-
-        return date.toLocaleDateString("es-CO", {
-            day: "numeric",
-            month: "short",
-        });
-    };
 
     return (
         <div className="chart-card">
@@ -40,13 +32,13 @@ export default function LastTransactions({ movimientos = [] }) {
                     const esGasto = mov.categoria === "gasto";
 
                     return (
-                        
-                        <Link to={`/cuentas/${mov.idcuenta}/`} 
+
+                        <Link to={`/cuentas/${mov.idcuenta}/`}
                             key={mov.id}
                             className="mov-item"
                         >
 
-                            <div className={`mov-icon ${esIngreso ? "ingreso" : "gasto" }`} >
+                            <div className={`mov-icon ${esIngreso ? "ingreso" : "gasto"}`} >
                                 {esIngreso ? (
                                     <ArrowUpRight size={22} />
                                 ) : (
@@ -70,8 +62,8 @@ export default function LastTransactions({ movimientos = [] }) {
 
                                 <div
                                     className={`mov-amount ${esIngreso
-                                            ? "ingreso"
-                                            : "gasto"
+                                        ? "ingreso"
+                                        : "gasto"
                                         }`}
                                 >
                                     {esGasto ? "-" : "+"}

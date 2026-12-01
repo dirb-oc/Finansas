@@ -58,7 +58,7 @@
    ACTIVITY HEADER
    ========================================================= */
 
-.account-activity__header{
+.account-activity__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -92,12 +92,12 @@
 }
 
 
-.account-activity__header > svg {
+.account-activity__header>svg {
     color: var(--text-secondary);
 }
 
 
-.account-distribution__header > span {
+.account-distribution__header>span {
     color: var(--text-secondary);
 
     font-size: 0.72rem;
@@ -147,26 +147,26 @@
 
 .account-movement {
     display: grid;
-
     grid-template-columns:
-        42px
-        minmax(0, 1fr)
-        auto
-        auto;
-
+        42px minmax(0, 1fr) auto auto;
     align-items: center;
-
     gap: 13px;
-
     min-height: 70px;
-
     padding: 11px 7px;
+    border-bottom: 1px solid color-mix(in srgb,
+            var(--border) 70%,
+            transparent);
+    transition: all .7s;
+}
 
-    border-bottom: 1px solid color-mix(
-        in srgb,
-        var(--border) 70%,
-        transparent
-    );
+.account-movement:hover {
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transform: scale(1.01);
+}
+
+.account-movement:last-child{
+    border-bottom: none;
 }
 
 
@@ -189,22 +189,18 @@
 .account-movement__icon.income {
     color: #4ade80;
 
-    background: color-mix(
-        in srgb,
-        #4ade80 10%,
-        var(--bg-secondary)
-    );
+    background: color-mix(in srgb,
+            #4ade80 10%,
+            var(--bg-secondary));
 }
 
 
 .account-movement__icon.expense {
     color: #fb7185;
 
-    background: color-mix(
-        in srgb,
-        #fb7185 10%,
-        var(--bg-secondary)
-    );
+    background: color-mix(in srgb,
+            #fb7185 10%,
+            var(--bg-secondary));
 }
 
 
@@ -302,11 +298,9 @@
 .distribution-section {
     padding: 20px 0;
 
-    border-bottom: 1px solid color-mix(
-        in srgb,
-        var(--border) 70%,
-        transparent
-    );
+    border-bottom: 1px solid color-mix(in srgb,
+            var(--border) 70%,
+            transparent);
 
     overflow-y: auto;
 }
@@ -479,9 +473,7 @@
 
     .account-movement {
         grid-template-columns:
-            40px
-            minmax(0, 1fr)
-            auto;
+            40px minmax(0, 1fr) auto;
     }
 
     .account-movement__date {
@@ -530,9 +522,7 @@
 
     .account-movement {
         grid-template-columns:
-            38px
-            minmax(0, 1fr)
-            auto;
+            38px minmax(0, 1fr) auto;
 
         gap: 10px;
     }
@@ -543,5 +533,3 @@
     }
 
 }
-
-

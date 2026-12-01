@@ -1,6 +1,6 @@
 import { CircleCheck, WalletCards } from "lucide-react";
 
-import formatCOP, { formatDate }  from "../../Services/utils";
+import formatCOP, { formatDate } from "../../Services/utils";
 import "./CreditCardActivity.css";
 
 export default function CreditCardPayments({ compras = [], onCreta, onEditPago }) {
@@ -26,7 +26,9 @@ export default function CreditCardPayments({ compras = [], onCreta, onEditPago }
                     <h3>Pagos</h3>
                 </div>
 
-                <WalletCards size={20} onClick={(onCreta)} />
+                <button className="button-active" onClick={onCreta} >
+                    <WalletCards size={21} strokeWidth={2} />
+                </button>
 
             </div>
 
