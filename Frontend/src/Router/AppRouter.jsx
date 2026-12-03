@@ -6,15 +6,12 @@ import CDTDetaild from "../Views/CDTDetaild";
 import AssetsDetaild from "../Views/AssetsDetaild";
 import Dashboard from "../Views/Dashboard";
 
-import Inversiones from "../Views/Inversiones"
-
 function AppRouter() {
 
     return (
         <BrowserRouter>
             <Routes>
                 <Route path="/" element={<Dashboard />} />
-                <Route path="/Oldinversiones" element={<Inversiones />} />
                 <Route path="/inversiones" element={<Investments />} />
                 <Route path="/CDT" element={<CDTDetaild />} />
                 <Route path="/assets" element={<AssetsDetaild />} />     

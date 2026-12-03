@@ -7,11 +7,13 @@ from django.utils import timezone
 from datetime import timedelta
 from decimal import Decimal
 
-from ..models import Cuenta, Movimiento, TarjetaCredito
+from ..models import Cuenta, Movimiento
+from credito.models import TarjetaCredito
+from credito.Services.card_service import get_tarjetas
+
 from inversiones.Services.estadisticas_service import patrimonio_historico, cantidad_invertida
 from inversiones.Services.broker_service import estadisticas_rentabilidad_brokers
 from inversiones.Services.CDT_service import resultado_cdts_periodo
-from ..Services.card_service import get_tarjetas
 
 
 ZERO = Decimal("0")

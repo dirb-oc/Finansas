@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'finanzas',
     "inversiones",
+    'credito',
     'rest_framework',
     'corsheaders'
 ]

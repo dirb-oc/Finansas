@@ -1,4 +1,5 @@
-from ..models import PagoCredito, Movimiento
+from finanzas.models import Movimiento
+from ..models import PagoCredito
 from rest_framework.exceptions import ValidationError
 from django.db import transaction
 
