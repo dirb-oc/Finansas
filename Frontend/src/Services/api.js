@@ -2,6 +2,11 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 export async function apiGet(endpoint) {
     const res = await fetch(`${API_URL}${endpoint}`);
+
+    if (!res.ok) {
+        throw new Error(`Error ${res.status}: ${res.statusText}`);
+    }
+
     return res.json();
 }
 

@@ -2,13 +2,13 @@ import { Wallet, PiggyBank, CreditCard, TrendingUp } from "lucide-react";
 import { getStats } from "../controllers/statsController";
 import { useEffect, useState } from "react";
 
+import MoneyDistribution from "../Components/Stats/MoneyDistribution";
+import LastTransactions from "../Components/Stats/LastTransactions";
 import ExpensesCategory from "../Components/Stats/ExpensesCategory";
 import CashFlowChart from "../Components/Stats/CashFlowChart";
 import BalanceChart from "../Components/Stats/BalanceChart";
-import MoneyDistribution from "../Components/Stats/MoneyDistribution";
 import CreditCards from "../Components/Stats/CreditCards";
 import Accounts from "../Components/Stats/Accounts";
-import LastTransactions from "../Components/Stats/LastTransactions";
 
 import SummaryCards from "../Components/SummaryCards";
 import formatCOP from "../Services/utils";

@@ -44,3 +44,14 @@
     color: var(--total);
     font-size: 0.95rem;
 }
+
+.BalanceChart {
+    padding: 20px;
+    gap: 16px;
+    transition: .6s all;
+}
+
+.BalanceChart:hover{
+    border: 1px solid var(--total);
+    cursor: pointer;
+}

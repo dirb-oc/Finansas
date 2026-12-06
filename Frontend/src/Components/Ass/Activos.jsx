@@ -78,7 +78,7 @@ function Activo({ activo = [], onCreate}) {
 
                     <span>Valor de la posición</span>
                     <strong>{formatMoney(activo.valor_actual, moneda)}</strong>
-                    <small>{activo.cantidad} unidades</small>
+                    <small>{activo.cantidad} Participaciones</small>
 
                 </div>
 

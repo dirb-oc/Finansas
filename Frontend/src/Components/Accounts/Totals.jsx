@@ -1,4 +1,4 @@
-import { Wallet, TrendingUp, TrendingDown, Activity, } from "lucide-react";
+import { Wallet, Activity, } from "lucide-react";
 import formatCOP from "../../Services/utils";
 import AccountCategory from "./AccountCategory";
 import "./Totals.css";

@@ -1,7 +1,17 @@
+import {
+    PieChart,
+    Pie,
+    Cell,
+    ResponsiveContainer,
+    Tooltip
+} from "recharts";
 
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
-import formatCOP, { formatPercentage } from "../../Services/utils";
+import formatCOP, {
+    formatPercentage
+} from "../../Services/utils";
+
 import "./DonutChart.css";
+
 
 function generateColors(type, count) {
     const baseColor = type === "gastos" ? "#EF4444" : "#00D084";
@@ -34,6 +44,7 @@ function generateColors(type, count) {
     });
 }
 
+
 function CustomTooltip({ active, payload, total }) {
     if (!active || !payload?.length) return null;
 
@@ -50,17 +61,29 @@ function CustomTooltip({ active, payload, total }) {
     );
 }
 
+
 export default function DonutChart({
     data = [],
     type = "gastos",
     compact = false,
+    totalValue,
+    showLegend = false,
 }) {
-    const total = data.reduce((sum, item) => sum + item.value, 0);
+    const calculatedTotal = data.reduce(
+        (sum, item) => sum + item.value,
+        0
+    );
+
+    const total = totalValue ?? calculatedTotal;
     const colors = generateColors(type, data.length);
 
-
     return (
-        <div className={`donut-chart ${compact ? "compact" : ""} horizontal`}>
+        <div className={`
+            donut-chart
+            ${compact ? "compact" : ""}
+            ${showLegend ? "with-legend" : ""}
+            horizontal
+        `}>
             {data.length > 0 ? (
                 <>
                     <div className="donut-chart__visual">
@@ -99,15 +122,47 @@ export default function DonutChart({
                             {formatCOP(total)}
                         </strong>
                     </div>
+
+                    {showLegend && (
+                        <div className="donut-chart__legend">
+                            {data.map((item, index) => {
+                                const percentage = item.percentage ??
+                                    (total > 0 ? (item.value / total) * 100 : 0);
+
+                                return (
+                                    <div
+                                        className="donut-chart__legend-item"
+                                        key={`${item.name}-${index}`}
+                                    >
+                                        <span
+                                            className="donut-chart__legend-dot"
+                                            style={{ backgroundColor: colors[index] }}
+                                        />
+
+                                        <span className="donut-chart__legend-name">
+                                            {item.name}
+                                        </span>
+
+                                        <strong>
+                                            {formatCOP(item.value)}
+                                        </strong>
+
+                                        <small>
+                                            {formatPercentage(percentage)}
+                                        </small>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
                 </>
             ) : (
                 <div className="expense-empty">
                     <div className="expense-empty-icon">📊</div>
-                    <h4>Sin movimientos este mes</h4>
-                    <p>Cuando registres movimientos aparecerán aquí.</p>
+                    <h4>Sin movimientos registrados</h4>
+                    <p>Cuando existan movimientos aparecerán aquí.</p>
                 </div>
             )}
         </div>
     );
-
 }

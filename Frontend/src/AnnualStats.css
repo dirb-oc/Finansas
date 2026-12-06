@@ -1,0 +1,1280 @@
+.annual-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.annual-year-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.annual-year-selector label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.annual-year-selector select {
+    background: var(--card-background);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.annual-categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.annual-category {
+    min-width: 0;
+    padding: 22px;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.annual-category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.annual-category-header h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.annual-category-header strong {
+    font-size: 17px;
+}
+
+.annual-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.annual-category-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.annual-category-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.annual-category-info > span {
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.annual-category-info > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.annual-category-info strong {
+    font-weight: 600;
+}
+
+.annual-category-info small {
+    min-width: 42px;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.annual-progress {
+    height: 7px;
+    width: 100%;
+    overflow: hidden;
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+.annual-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.3s ease;
+}
+
+.annual-progress-fill.income {
+    background: #34b88a;
+}
+
+.annual-progress-fill.expense {
+    background: #a66bf0;
+}
+
+.annual-empty {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.annual-result {
+    padding: 24px 0;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.annual-result > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.annual-result span {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.annual-result strong {
+    font-size: 24px;
+}
+
+.annual-result .positive {
+    color: #34b88a;
+}
+
+.annual-result .negative {
+    color: #ed6a75;
+}
+
+.annual-result p {
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.annual-error {
+    color: #ed6a75;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+@media (max-width: 850px) {
+    .annual-categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .annual-title-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .annual-category {
+        padding: 17px;
+    }
+
+    .annual-category-info {
+        align-items: flex-start;
+    }
+
+    .annual-category-info > div {
+        gap: 7px;
+    }
+
+    .annual-result > div {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+
+/* Donunt */
+
+.annual-categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.annual-category {
+    min-width: 0;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.annual-category__header {
+    margin-bottom: 20px;
+}
+
+.annual-category__header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.annual-category__header p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .annual-categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .annual-category {
+        padding: 15px;
+    }
+}
+
+
+/* Modo amplio para estadísticas anuales */
+
+.donut-chart.with-legend {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.donut-chart.with-legend .donut-chart__visual {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+}
+
+.donut-chart.with-legend .donut-chart__total {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+}
+
+.donut-chart.with-legend .donut-chart__total strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.donut-chart__legend {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.donut-chart__legend-item {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    font-size: 13px;
+}
+
+.donut-chart__legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.donut-chart__legend-name {
+    min-width: 0;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.donut-chart__legend-item strong {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.donut-chart__legend-item small {
+    min-width: 38px;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+@media (max-width: 550px) {
+    .donut-chart.with-legend {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .donut-chart.with-legend .donut-chart__visual {
+        grid-column: 1;
+        grid-row: 1;
+        height: 230px;
+    }
+
+    .donut-chart.with-legend .donut-chart__total {
+        grid-column: 1;
+        grid-row: 2;
+        text-align: center;
+    }
+
+    .donut-chart.with-legend .donut-chart__legend {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
+
+
+
+.donut-chart.with-legend {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.donut-chart.with-legend .donut-chart__visual {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+}
+
+.donut-chart.with-legend .donut-chart__total {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+}
+
+.donut-chart.with-legend .donut-chart__total strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.donut-chart__legend {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+
+    max-height: 210px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 8px;
+}
+
+.donut-chart__legend-item {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.donut-chart__legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.donut-chart__legend-name {
+    min-width: 0;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.donut-chart__legend-item strong {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.donut-chart__legend-item small {
+    min-width: 38px;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+
+.annual-result {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+/* BALANCE PRINCIPAL */
+
+.annual-result__main {
+    padding: 28px 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.annual-result__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.annual-result__heading > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.annual-result__heading span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.annual-result__heading h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.annual-result__status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px !important;
+    font-weight: 600;
+}
+
+.annual-result__status.positive {
+    color: #34D399;
+    background: rgba(52, 211, 153, .10);
+}
+
+.annual-result__status.negative {
+    color: #F87171;
+    background: rgba(248, 113, 113, .10);
+}
+
+.annual-result__balance {
+    display: block;
+    margin-top: 25px;
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+}
+
+.annual-result__balance.positive,
+.annual-indicator .positive {
+    color: #34D399;
+}
+
+.annual-result__balance.negative,
+.annual-indicator .negative {
+    color: #F87171;
+}
+
+.annual-result__description {
+    margin: 10px 0 28px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.annual-result__totals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.annual-result__totals div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.annual-result__totals span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.annual-result__totals strong {
+    font-size: 17px;
+}
+
+/* INDICADORES */
+
+.annual-result__indicators {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.annual-indicator {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 125px;
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.annual-indicator > span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.annual-indicator > strong {
+    font-size: clamp(22px, 2.5vw, 28px);
+    letter-spacing: -.5px;
+    overflow-wrap: anywhere;
+}
+
+.annual-indicator > strong.neutral {
+    color: var(--text-primary);
+}
+
+.annual-indicator small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* DISTRIBUCIÓN */
+
+.annual-result__distribution {
+    padding: 25px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.annual-result__distribution-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.annual-result__distribution-heading strong {
+    font-size: 16px;
+}
+
+.annual-result__distribution-heading span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.annual-result__bar {
+    display: flex;
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #222222;
+}
+
+.annual-result__bar .expenses {
+    background: #F87171;
+}
+
+.annual-result__bar .balance {
+    background: #34D399;
+}
+
+.annual-result__legend {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 18px;
+}
+
+.annual-result__legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.annual-result__legend i {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.annual-result__legend i.expenses {
+    background: #F87171;
+}
+
+.annual-result__legend i.balance {
+    background: #34D399;
+}
+
+.annual-result__warning {
+    display: block;
+    margin-top: 15px;
+    color: #F87171;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .annual-result {
+        gap: 14px;
+    }
+
+    .annual-result__main,
+    .annual-result__distribution {
+        padding: 20px;
+    }
+
+    .annual-result__indicators {
+        gap: 10px;
+    }
+
+    .annual-indicator {
+        min-height: 115px;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .annual-result__distribution-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .annual-result__legend {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* Credit */
+
+
+.annual-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    min-width: 0;
+}
+
+/* HEADER */
+
+.annual-credit__header,
+.annual-credit__title,
+.annual-credit__badge {
+    display: flex;
+    align-items: center;
+}
+
+.annual-credit__header {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.annual-credit__title {
+    gap: 12px;
+}
+
+.annual-credit__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--text-primary);
+    background: var(--border);
+    border-radius: 11px;
+}
+
+.annual-credit__title h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.annual-credit__title p,
+.annual-credit__date {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-credit__date {
+    white-space: nowrap;
+}
+
+/* DEUDA PRINCIPAL */
+
+.annual-credit__main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--bg-primary, transparent);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.annual-credit__main > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.annual-credit__main span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.annual-credit__main strong {
+    font-size: clamp(25px, 3vw, 32px);
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.annual-credit__main small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-credit__badge {
+    gap: 7px;
+    padding: 8px 11px;
+    color: var(--text-secondary);
+    background: var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* INDICADORES */
+
+.annual-credit__indicators {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.annual-credit__indicator {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.annual-credit__indicator > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+}
+
+.annual-credit__indicator span {
+    font-size: 12px;
+}
+
+.annual-credit__indicator strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* TARJETAS */
+
+.annual-credit__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.annual-credit__cards-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.annual-credit__cards-heading strong {
+    font-size: 14px;
+}
+
+.annual-credit__cards-heading span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-credit__card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.annual-credit__card-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.annual-credit__card-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.annual-credit__card-info > div:last-child {
+    text-align: right;
+}
+
+.annual-credit__card-info strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.annual-credit__card-info small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-credit__progress {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    background: var(--border);
+    border-radius: 10px;
+}
+
+.annual-credit__progress > div {
+    height: 100%;
+    background: #34b88a;
+    border-radius: inherit;
+    transition: width .3s ease;
+}
+
+.annual-credit__available {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.annual-credit__available span {
+    color: var(--text-secondary);
+}
+
+.annual-credit__available strong {
+    text-align: right;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .annual-credit {
+        padding: 17px;
+        gap: 16px;
+    }
+
+    .annual-credit__indicators {
+        grid-template-columns: 1fr;
+    }
+
+    .annual-credit__indicator {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .annual-credit__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .annual-credit__main {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* Inversiones */
+
+
+.annual-investments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.annual-investment-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+/* HEADER */
+
+.annual-investment-header,
+.annual-investment-title {
+    display: flex;
+    align-items: center;
+}
+
+.annual-investment-header {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.annual-investment-title {
+    gap: 12px;
+    min-width: 0;
+}
+
+.annual-investment-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+}
+
+.annual-investment-icon.cdt {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, .12);
+}
+
+.annual-investment-icon.variable {
+    color: #34b88a;
+    background: rgba(52, 184, 138, .12);
+}
+
+.annual-investment-title h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.annual-investment-title p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-investment-tag {
+    padding: 6px 10px;
+    color: var(--text-secondary);
+    background: var(--border);
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* CDT */
+
+.annual-investment-cdt-stats,
+.annual-investment-capital {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.annual-investment-cdt-main {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px;
+    background: var(--bg-primary, transparent);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.annual-investment-cdt-main span,
+.annual-investment-capital span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-investment-cdt-main strong,
+.annual-investment-capital > div:first-child strong {
+    font-size: 25px;
+    letter-spacing: -.7px;
+    overflow-wrap: anywhere;
+}
+
+.annual-investment-cdt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.annual-investment-cdt-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.annual-investment-cdt-grid span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-investment-cdt-grid strong {
+    font-size: 20px;
+}
+
+/* RENTA VARIABLE */
+
+.annual-investment-capital > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.annual-investment-capital-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.annual-investment-capital-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.annual-investment-capital-details strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* ACTIVOS */
+
+.annual-investment-assets {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.annual-investment-assets-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.annual-investment-assets-heading strong {
+    font-size: 13px;
+}
+
+.annual-investment-assets-heading span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.annual-investment-asset {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.annual-investment-asset-name,
+.annual-investment-asset-value {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.annual-investment-asset-name strong {
+    font-size: 14px;
+}
+
+.annual-investment-asset-name span,
+.annual-investment-asset-value span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.annual-investment-asset-value {
+    text-align: right;
+}
+
+.annual-investment-asset-value strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.annual-investment-empty {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .annual-investments {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .annual-investment-card {
+        padding: 17px;
+    }
+
+    .annual-investment-capital-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Grafico Final */
+
+
+.annual-evolution {
+    width: 100%;
+    min-width: 0;
+}
+
+.evolution-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.evolution-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.evolution-legend i,
+.evolution-tooltip-row i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.evolution-chart {
+    width: 100%;
+    height: 260px;
+}
+
+.evolution-tooltip {
+    min-width: 190px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    color: var(--text-primary);
+}
+
+.evolution-tooltip > strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.evolution-tooltip-row,
+.evolution-tooltip-row span,
+.evolution-tooltip-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.evolution-tooltip-row {
+    margin: 7px 0;
+    font-size: 0.78rem;
+}
+
+.evolution-tooltip-row span {
+    justify-content: flex-start;
+    color: var(--text-secondary);
+}
+
+.evolution-tooltip-total {
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 0.85rem;
+}

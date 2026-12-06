@@ -1,4 +1,5 @@
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, } from "recharts";
+import { Link } from "react-router-dom";
 import formatCOP from "../../Services/utils";
 import "./BalanceChart.css";
 
@@ -41,10 +42,24 @@ const BalanceChart = ({ patrimonio }) => {
         );
     };
 
+    const valores = data.map((item) => item.total);
+
+    const min = Math.min(...valores);
+    const max = Math.max(...valores);
+
+    // Margen del 15% del rango
+    const margen = (max - min) * 0.15;
+
+    const dominio = [
+        Math.max(0, min - margen),
+        max + margen,
+    ];
+
     return (
-        <div className="chart-card">
+        <Link to={`/anual/`} className="chart-card Investment BalanceChart">
+
             <div className="chart-header">
-                <h3>Evolución de Patrimonio</h3>
+                <h3>Evolución del Capital</h3>
                 <span>Últimos 6 meses · {formatCOP(patrimonio[5].total)}</span>
             </div>
 
@@ -95,6 +110,7 @@ const BalanceChart = ({ patrimonio }) => {
 
                     <YAxis
                         stroke="#94a3b8"
+                        domain={dominio}
                         tickFormatter={(value) =>
                             `$${(value / 1000000).toFixed(1)}M`
                         }
@@ -117,7 +133,8 @@ const BalanceChart = ({ patrimonio }) => {
                     />
                 </AreaChart>
             </ResponsiveContainer>
-        </div>
+
+        </Link>
     );
 };
 
