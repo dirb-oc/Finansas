@@ -1,7 +1,7 @@
 from django.db import models
 from django.db.models import Sum
 
-# Credito
+
 class TarjetaCredito(models.Model):
 
     nombre = models.CharField(max_length=100)
@@ -34,31 +34,22 @@ class TarjetaCredito(models.Model):
     class Meta:
         db_table = "finanzas_tarjetacredito"
 
+# class HistorialCupoCredito(models.Model):
+
+#     tarjeta = models.ForeignKey( TarjetaCredito, on_delete=models.CASCADE, related_name="historial_cupo" )
+#     cupo = models.DecimalField( max_digits=12, decimal_places=2 )
+#     fecha = models.DateField()
+
+#     def __str__(self):
+#         return f"{self.tarjeta.nombre} - ${self.cupo:,.0f}"
+
 class CompraCredito(models.Model):
 
-    tarjeta = models.ForeignKey(
-        TarjetaCredito,
-        on_delete=models.CASCADE,
-        related_name="compras"
-    )
-
-    tipo = models.ForeignKey(
-        "finanzas.TipoMovimiento",
-        on_delete=models.PROTECT,
-        limit_choices_to={"tipo": "gasto"}
-    )
-
-    monto = models.DecimalField(
-        max_digits=12,
-        decimal_places=2
-    )
-
-    descripcion = models.TextField(
-        blank=True
-    )
-
+    tarjeta = models.ForeignKey( TarjetaCredito, on_delete=models.CASCADE, related_name="compras" )
+    tipo = models.ForeignKey( "finanzas.TipoMovimiento", on_delete=models.PROTECT, limit_choices_to={"tipo": "gasto"} )
+    monto = models.DecimalField( max_digits=12, decimal_places=2 )
+    descripcion = models.TextField( blank=True )
     fecha_compra = models.DateField()
-
     numero_cuotas = models.PositiveSmallIntegerField()
 
     estado = models.CharField(
@@ -94,25 +85,9 @@ class CompraCredito(models.Model):
 
 class PagoCredito(models.Model):
 
-    compra = models.ForeignKey(
-        CompraCredito,
-        on_delete=models.CASCADE,
-        related_name="pagos"
-    )
-
-    movimiento = models.OneToOneField(
-        "finanzas.Movimiento",
-        on_delete=models.PROTECT,
-        related_name="pago_credito",
-        null=True,
-        blank=True
-    )
-
-    monto = models.DecimalField(
-        max_digits=12,
-        decimal_places=2
-    )
-
+    compra = models.ForeignKey( CompraCredito, on_delete=models.CASCADE, related_name="pagos" )
+    movimiento = models.OneToOneField( "finanzas.Movimiento", on_delete=models.PROTECT, related_name="pago_credito", null=True, blank=True )
+    monto = models.DecimalField( max_digits=12, decimal_places=2 )
     fecha = models.DateField()
 
     def __str__(self):

@@ -57,6 +57,43 @@ def patrimonio_historico(fecha):
         + valor_cdt_historico(fecha)
     )
 
+def patrimonio_actual():
+    fecha = timezone.localdate()
+
+    # Valor de mercado de los activos
+    activos = obtener_activos_estadisticas()["valor_actual"]
+
+    # Valor actual de los CDT
+    cdts = valor_cdt_historico(fecha)
+
+    # Efectivo disponible en brokers
+    efectivo_brokers = valor_efectivo_brokers_historico(fecha)
+
+    return (
+        + activos
+        + saldo_total_cuentas_hasta(fecha)
+        + cdts
+        + efectivo_brokers
+    )
+
+def valor_actual():
+    fecha = timezone.localdate()
+
+    # Valor de mercado de los activos
+    activos = obtener_activos_estadisticas()["valor_actual"]
+
+    # Valor actual de los CDT
+    cdts = valor_cdt_historico(fecha)
+
+    # Efectivo disponible en brokers
+    efectivo_brokers = valor_efectivo_brokers_historico(fecha)
+
+    return (
+        + activos
+        + cdts
+        + efectivo_brokers
+    )
+
 def ganancia_realizada():
 
     return ( 
@@ -234,10 +271,10 @@ def obtener_estadisticas():
     no_realizada = ganancia_no_realizada(hoy)
     total = realizada + no_realizada
 
-    patrimonio_actual = patrimonio_historico(hoy)
+    patrimonio = valor_actual()
     capital_invertido = cantidad_invertida()
 
-    porcentaje_ganancia = porcentaje(total, patrimonio_actual)
+    porcentaje_ganancia = porcentaje(total, patrimonio)
 
     rentabilidad = (
         (total / capital_invertido) * Decimal("100")
@@ -246,7 +283,7 @@ def obtener_estadisticas():
     )
 
     return {
-        "patrimonio": patrimonio_actual,
+        "patrimonio": patrimonio,
         "cantidad_invertida": capital_invertido,
         "ganancia": {
             "total": total,
