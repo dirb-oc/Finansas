@@ -1,14 +1,5 @@
-import {
-    PieChart,
-    Pie,
-    Cell,
-    ResponsiveContainer,
-    Tooltip
-} from "recharts";
-
-import formatCOP, {
-    formatPercentage
-} from "../../Services/utils";
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import formatCOP, { formatPercentage } from "../../Services/utils";
 
 import "./DonutChart.css";
 
@@ -62,29 +53,23 @@ function CustomTooltip({ active, payload, total }) {
 }
 
 
-export default function DonutChart({
-    data = [],
-    type = "gastos",
-    compact = false,
-    totalValue,
-    showLegend = false,
-}) {
-    const calculatedTotal = data.reduce(
+export default function DonutChart({ data = [], type = "gastos", compact = false, totalValue, showLegend = false, }) {
+
+    const sortedData = [...data].sort(
+        (a, b) => b.value - a.value
+    );
+
+    const calculatedTotal = sortedData.reduce(
         (sum, item) => sum + item.value,
         0
     );
 
     const total = totalValue ?? calculatedTotal;
-    const colors = generateColors(type, data.length);
+    const colors = generateColors(type, sortedData.length);
 
     return (
-        <div className={`
-            donut-chart
-            ${compact ? "compact" : ""}
-            ${showLegend ? "with-legend" : ""}
-            horizontal
-        `}>
-            {data.length > 0 ? (
+        <div className={` donut-chart ${compact ? "compact" : ""} ${showLegend ? "with-legend" : ""} horizontal `}>
+            {sortedData.length > 0 ? (
                 <>
                     <div className="donut-chart__visual">
                         <ResponsiveContainer width="100%" height="100%">
@@ -118,16 +103,13 @@ export default function DonutChart({
 
                     <div className="donut-chart__total">
                         <span>Total de {type}</span>
-                        <strong className={type}>
-                            {formatCOP(total)}
-                        </strong>
+                        <strong className={type}>{formatCOP(total)}</strong>
                     </div>
 
                     {showLegend && (
                         <div className="donut-chart__legend">
-                            {data.map((item, index) => {
-                                const percentage = item.percentage ??
-                                    (total > 0 ? (item.value / total) * 100 : 0);
+                            {sortedData.map((item, index) => {
+                                const percentage = item.percentage ?? (total > 0 ? (item.value / total) * 100 : 0);
 
                                 return (
                                     <div
@@ -139,17 +121,11 @@ export default function DonutChart({
                                             style={{ backgroundColor: colors[index] }}
                                         />
 
-                                        <span className="donut-chart__legend-name">
-                                            {item.name}
-                                        </span>
+                                        <span className="donut-chart__legend-name"> {item.name} </span>
 
-                                        <strong>
-                                            {formatCOP(item.value)}
-                                        </strong>
+                                        <strong>{formatCOP(item.value)}</strong>
+                                        <small>{formatPercentage(percentage)}</small>
 
-                                        <small>
-                                            {formatPercentage(percentage)}
-                                        </small>
                                     </div>
                                 );
                             })}

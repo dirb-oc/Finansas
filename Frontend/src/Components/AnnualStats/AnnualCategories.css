@@ -1,0 +1,151 @@
+.annual-categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.annual-category {
+    min-width: 0;
+    padding: 16px 24px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.annual-category__header {
+    margin-bottom: 20px;
+}
+
+.annual-category__header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.annual-category__header p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .annual-categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .annual-category {
+        padding: 15px;
+    }
+}
+
+.donut-chart.with-legend {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.donut-chart.with-legend .donut-chart__visual {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+}
+
+.donut-chart.with-legend .donut-chart__total {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+}
+
+.donut-chart.with-legend .donut-chart__total strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.donut-chart__legend {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+
+    max-height: 210px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 8px;
+}
+
+.donut-chart__legend-item {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.donut-chart__legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.donut-chart__legend-name {
+    min-width: 0;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.donut-chart__legend-item strong {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.donut-chart__legend-item small {
+    min-width: 38px;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+
+
+@media (max-width: 550px) {
+    .donut-chart.with-legend {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .donut-chart.with-legend .donut-chart__visual {
+        grid-column: 1;
+        grid-row: 1;
+        height: 230px;
+    }
+
+    .donut-chart.with-legend .donut-chart__total {
+        grid-column: 1;
+        grid-row: 2;
+        text-align: center;
+    }
+
+    .donut-chart.with-legend .donut-chart__legend {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}

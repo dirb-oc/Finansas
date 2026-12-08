@@ -1,0 +1,614 @@
+
+/* PALETA */
+
+:root {
+    --investment-cdt: #F5B94C;
+    --investment-broker: #D9822B;
+}
+
+/* CONTENEDORES */
+
+.annual-investments {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 25px;
+}
+
+.annual-investment-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+/* HEADER */
+
+.annual-investment-header,
+.annual-investment-title {
+    display: flex;
+    align-items: center;
+}
+
+.annual-investment-header {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.annual-investment-title {
+    gap: 12px;
+    min-width: 0;
+}
+
+.annual-investment-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+}
+
+.annual-investment-icon.overview {
+    color: var(--text-primary);
+    background: var(--border);
+}
+
+.annual-investment-icon.cdt {
+    color: var(--investment-cdt);
+    background: rgba(245, 185, 76, .13);
+}
+
+.annual-investment-icon.variable {
+    color: var(--investment-broker);
+    background: rgba(217, 130, 43, .13);
+}
+
+.annual-investment-title h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.annual-investment-title p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.annual-investment-tag {
+    padding: 6px 10px;
+    color: var(--text-secondary);
+    background: var(--border);
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* INDICADORES REUTILIZABLES */
+
+.investment-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.investment-metric > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.investment-metric > span svg {
+    flex-shrink: 0;
+}
+
+.investment-metric > strong {
+    color: var(--text-primary);
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -.4px;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.investment-metric.main > span {
+    font-size: 12px;
+}
+
+.investment-metric.main > strong {
+    font-size: clamp(21px, 2vw, 27px);
+    letter-spacing: -.8px;
+}
+
+/* RESUMEN GENERAL */
+
+.annual-investment-overview {
+    gap: 24px;
+}
+
+.annual-investment-overview-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.annual-investment-overview-metrics > .investment-metric:not(:first-child) {
+    padding-left: 22px;
+    border-left: 1px solid var(--border);
+}
+
+.annual-investment-overview-metrics > .investment-metric.main > strong {
+    font-size: clamp(24px, 2.6vw, 32px);
+}
+
+/* DISTRIBUCIÓN */
+
+.annual-investment-distribution {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 21px;
+    border-top: 1px solid var(--border);
+}
+
+.investment-section-label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.annual-investment-distribution-bar {
+    display: flex;
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    background: var(--border);
+    border-radius: 20px;
+}
+
+.distribution-cdt,
+.distribution-assets {
+    transition: width .4s ease;
+}
+
+.distribution-cdt {
+    background: var(--investment-cdt);
+}
+
+.distribution-assets {
+    background: var(--investment-broker);
+}
+
+.annual-investment-distribution-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.distribution-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.legend-dot.cdt {
+    background: var(--investment-cdt);
+}
+
+.legend-dot.assets {
+    background: var(--investment-broker);
+}
+
+.distribution-legend-item > span:not(.legend-dot) {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.distribution-legend-item strong {
+    margin-left: auto;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* DETALLES */
+
+.annual-investments-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+}
+
+/* RENTA FIJA */
+
+.annual-investment-cdt-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.annual-investment-cdt-stats > .investment-metric:not(:first-child) {
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+}
+
+/* RENTA VARIABLE */
+
+.annual-investment-variable-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px 16px;
+}
+
+/* CAPITAL INVERTIDO - SEGUNDA FILA */
+
+.annual-investment-capital {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 14px 16px;
+    background: rgba(217, 130, 43, .07);
+    border: 1px solid rgba(217, 130, 43, .16);
+    border-radius: 10px;
+}
+
+.annual-investment-capital > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.annual-investment-capital span {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.annual-investment-capital small {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.annual-investment-capital > strong {
+    color: var(--investment-broker);
+    font-size: clamp(17px, 2vw, 21px);
+    font-weight: 750;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+/* LISTAS */
+
+.annual-investment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.annual-investment-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.annual-investment-list-heading strong {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.annual-investment-list-heading span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* TABLA CDT */
+
+.annual-investment-table-wrapper {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.annual-investment-table-scroll {
+    width: 100%;
+    max-height: 190px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.annual-investment-table-scroll::-webkit-scrollbar,
+.annual-investment-list-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.annual-investment-table-scroll::-webkit-scrollbar-thumb,
+.annual-investment-list-scroll::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+.annual-investment-cdt-table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11px;
+    text-align: left;
+}
+
+.annual-investment-cdt-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 11px 10px;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.annual-investment-cdt-table td {
+    padding: 10px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.annual-investment-cdt-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.annual-investment-cdt-table .cdt-entity strong {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.annual-investment-cdt-table .cdt-capital {
+    color: var(--text-primary);
+    font-weight: 650;
+}
+
+.annual-investment-cdt-table .text-right {
+    text-align: right;
+}
+
+/* POSICIONES */
+
+.annual-investment-list-scroll {
+    display: flex;
+    flex-direction: column;
+    max-height: 210px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.annual-investment-asset {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 13px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.annual-investment-asset:first-child {
+    padding-top: 2px;
+}
+
+.annual-investment-asset:last-child {
+    padding-bottom: 2px;
+    border-bottom: none;
+}
+
+.annual-investment-item-info,
+.annual-investment-item-value {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.annual-investment-item-info strong,
+.annual-investment-item-value strong {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.annual-investment-item-info span,
+.annual-investment-item-info small,
+.annual-investment-item-value span,
+.annual-investment-item-value small {
+    color: var(--text-secondary);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.annual-investment-item-value {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.annual-investment-item-value strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.annual-investment-item-value small {
+    font-weight: 650;
+}
+
+/* ESTADOS */
+
+.positive {
+    color: var(--income) !important;
+}
+
+.negative {
+    color: var(--spent) !important;
+}
+
+.investment-status {
+    display: inline-flex;
+    justify-content: center;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.status-open {
+    color: #34b88a;
+    background: rgba(52, 184, 138, .12);
+}
+
+.status-closed {
+    color: var(--text-secondary);
+    background: var(--border);
+}
+
+/* VACÍOS */
+
+.annual-investment-empty {
+    margin: 0;
+    padding: 10px 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .annual-investments-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .annual-investment-card {
+        gap: 19px;
+        padding: 17px;
+    }
+
+    .annual-investment-overview-metrics {
+        gap: 14px;
+    }
+
+    .annual-investment-overview-metrics > .investment-metric:not(:first-child) {
+        padding-left: 14px;
+    }
+
+    .annual-investment-cdt-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 18px;
+    }
+
+    .annual-investment-cdt-stats > .investment-metric:nth-child(3) {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .annual-investment-variable-details {
+        gap: 17px 12px;
+    }
+}
+
+@media (max-width: 450px) {
+    .annual-investment-overview-metrics {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .annual-investment-overview-metrics > .investment-metric:not(:first-child) {
+        padding: 13px 0 0;
+        border-top: 1px solid var(--border);
+        border-left: none;
+    }
+
+    .annual-investment-overview-metrics > .investment-metric > strong,
+    .annual-investment-overview-metrics > .investment-metric.main > strong {
+        font-size: 21px;
+    }
+
+    .annual-investment-distribution-legend {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .annual-investment-variable-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .annual-investment-variable-details > .investment-metric:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .annual-investment-capital {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .annual-investment-capital > strong {
+        text-align: left;
+    }
+
+    .annual-investment-asset {
+        align-items: flex-start;
+    }
+
+    .annual-investment-item-value {
+        max-width: 48%;
+    }
+
+    .annual-investment-title p {
+        max-width: 220px;
+    }
+
+    .annual-investment-tag {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+}

@@ -319,11 +319,10 @@ def estadisticas_credito_periodo(fecha_inicio, fecha_corte):
 
 from datetime import date, datetime
 from decimal import Decimal
-from collections import defaultdict
 
 from django.utils import timezone
 
-from inversiones.models import CDT, Broker, OperacionActivo
+from inversiones.models import CDT, Broker
 from inversiones.Services.broker_service import calcular_estadisticas_broker
 
 
@@ -358,77 +357,239 @@ def fecha_cierre_cdt(cdt):
     return None
 
 
-def estadisticas_cdt_periodo(fecha_inicio, fecha_corte):
 
-    cdts = CDT.objects.select_related(
-        "movimiento_inversion",
-        "movimiento_reintegro",
-    ).filter(
-        fecha_inicio__lte=fecha_corte
+from decimal import Decimal
+
+from inversiones.models import PrecioActivo, CotizacionMoneda
+
+
+ZERO = Decimal("0")
+UNO = Decimal("1")
+
+
+def obtener_cotizacion(moneda, fecha_corte):
+    """
+    Devuelve la última cotización disponible hasta la fecha indicada.
+    COP siempre tiene una tasa de conversión de 1.
+    """
+
+    if moneda.codigo.upper() == "COP":
+        return UNO
+
+    cotizacion = (
+        CotizacionMoneda.objects
+        .filter(
+            moneda=moneda,
+            fecha__lte=fecha_corte,
+        )
+        .order_by("-fecha")
+        .first()
     )
 
-    aperturas = 0
-    cierres = 0
-    abiertos = 0
-    vencidos = 0
-    capital_abierto = ZERO
+    return cotizacion.valor if cotizacion else None
+
+
+def obtener_registro_cotizacion(moneda, fecha_corte):
+    """
+    Devuelve el registro de cotización utilizado.
+    Para COP no existe un registro necesario.
+    """
+
+    if moneda.codigo.upper() == "COP":
+        return None
+
+    return (
+        CotizacionMoneda.objects
+        .filter(
+            moneda=moneda,
+            fecha__lte=fecha_corte,
+        )
+        .order_by("-fecha")
+        .first()
+    )
+
+
+def obtener_precio_activo(activo, fecha_corte):
+    """
+    Devuelve el último precio disponible del activo.
+    """
+
+    precio = obtener_registro_precio_activo(
+        activo,
+        fecha_corte,
+    )
+
+    return precio.precio if precio else None
+
+
+def obtener_registro_precio_activo(activo, fecha_corte):
+    """
+    Devuelve el registro de precio más reciente hasta la fecha indicada.
+    """
+
+    return (
+        PrecioActivo.objects
+        .filter(
+            activo=activo,
+            fecha__lte=fecha_corte,
+        )
+        .order_by("-fecha")
+        .first()
+    )
+
+
+
+from decimal import Decimal
+
+from inversiones.models import CDT
+
+
+ZERO = Decimal("0")
+
+
+def fecha_cierre_cdt(cdt):
+    """
+    Obtiene la fecha efectiva de cierre del CDT.
+    """
+
+    if cdt.fecha_cierre:
+        return cdt.fecha_cierre
+
+    if cdt.movimiento_reintegro:
+        return cdt.movimiento_reintegro.fecha
+
+    return None
+
+
+def obtener_estado_cdt_periodo(cdt, fecha_corte):
+    """
+    Determina el estado del CDT a la fecha de corte.
+    """
+
+    fecha_cierre = fecha_cierre_cdt(cdt)
+
+    if fecha_cierre and fecha_cierre <= fecha_corte:
+        return "finalizado"
+
+    if cdt.fecha_vencimiento <= fecha_corte:
+        return "vencido"
+
+    # No existe una fecha histórica para reconstruir
+    # exactamente cuándo se canceló.
+    if cdt.estado == "cancelada" and not fecha_cierre:
+        return "cancelado"
+
+    return "abierto"
+
+
+def estadisticas_cdt_periodo(fecha_inicio, fecha_corte):
+
+    cdts = (
+        CDT.objects
+        .select_related(
+            "movimiento_inversion",
+            "movimiento_reintegro",
+        )
+        .filter(
+            fecha_inicio__gte=fecha_inicio,
+            fecha_inicio__lte=fecha_corte,
+        )
+        .order_by("-fecha_inicio")
+    )
+
+    lista_cdts = []
+
+    capital_invertido = ZERO
+    cantidad_abiertos = 0
+    cantidad_finalizados = 0
+    cantidad_vencidos = 0
+    cantidad_cancelados = 0
 
     for cdt in cdts:
 
-        fecha_cierre = fecha_cierre_cdt(cdt)
-
-        # CDT abiertos durante el año consultado.
-        if fecha_inicio <= cdt.fecha_inicio <= fecha_corte:
-            aperturas += 1
-
-        # Cierres realizados durante el período.
-        if (
-            fecha_cierre
-            and fecha_inicio <= fecha_cierre <= fecha_corte
-        ):
-            cierres += 1
-
-        # No existía todavía en la fecha consultada.
-        if cdt.fecha_inicio > fecha_corte:
-            continue
-
-        # Cerrado antes o en la fecha de corte.
-        if fecha_cierre and fecha_cierre <= fecha_corte:
-            continue
-
-        # Ya alcanzó su vencimiento.
-        if cdt.fecha_vencimiento <= fecha_corte:
-            vencidos += 1
-            continue
-
-        # Sigue abierto al cierre del período.
-        abiertos += 1
-
-        capital_abierto += (
-            cdt.movimiento_inversion.monto or ZERO
+        capital = Decimal(
+            str(cdt.movimiento_inversion.monto or ZERO)
         )
 
+        estado = obtener_estado_cdt_periodo(
+            cdt,
+            fecha_corte,
+        )
+
+        if estado == "abierto":
+            cantidad_abiertos += 1
+            capital_invertido += capital
+
+        elif estado == "finalizado":
+            cantidad_finalizados += 1
+
+        elif estado == "vencido":
+            cantidad_vencidos += 1
+
+        elif estado == "cancelado":
+            cantidad_cancelados += 1
+
+        lista_cdts.append({
+            "id": cdt.id,
+            "entidad": cdt.entidad,
+            "capital_invertido": capital,
+            "fecha_inicio": cdt.fecha_inicio,
+            "fecha_vencimiento": cdt.fecha_vencimiento,
+            "fecha_cierre": fecha_cierre_cdt(cdt),
+            "estado": estado,
+        })
+
+    cantidad_total = len(lista_cdts)
+
     return {
-        "aperturas": aperturas,
-        "cierres": cierres,
-        "abiertos": abiertos,
-        "vencidos": vencidos,
-        "capital_abierto": capital_abierto,
+        "capital_invertido": capital_invertido,
+        "valor_actual": capital_invertido,
+
+        "cantidad_total": cantidad_total,
+        "cantidad_abiertos": cantidad_abiertos,
+        "cantidad_finalizados": cantidad_finalizados,
+        "cantidad_vencidos": cantidad_vencidos,
+        "cantidad_cancelados": cantidad_cancelados,
+
+        "lista": lista_cdts,
     }
+
+
+
+from decimal import Decimal
+
+from inversiones.models import (
+    Broker,
+    Moneda,
+    Activo,
+)
+
+from inversiones.Services.broker_service import (
+    calcular_estadisticas_broker,
+)
+
+
+ZERO = Decimal("0")
 
 
 def estadisticas_renta_variable_periodo(fecha_corte):
 
-    activos_por_ticker = {}
+    posiciones = {}
 
-    capital_activos = ZERO
-    capital_efectivo = ZERO
+    capital_invertido_cop = ZERO
+    valor_actual_activos_cop = ZERO
+    saldo_broker_cop = ZERO
+
+    valoracion_completa = True
 
     detalle_brokers = []
 
-    # No excluir brokers inactivos: pueden tener posiciones
-    # históricas que siguen siendo relevantes.
-    brokers = Broker.objects.all().prefetch_related("monedas")
+    monedas = {
+        moneda.codigo: moneda
+        for moneda in Moneda.objects.all()
+    }
+
+    brokers = Broker.objects.all()
 
     for broker in brokers:
 
@@ -437,120 +598,277 @@ def estadisticas_renta_variable_periodo(fecha_corte):
             fecha_corte=fecha_corte,
         )
 
-        capital_activos += (
-            estadisticas["capital_historico_activos_cop"]
-        )
-
-        capital_efectivo += (
-            estadisticas["capital_historico_efectivo_cop"]
-        )
-
+        saldo_broker = ZERO
         activos_broker = []
+
+        # ------------------------------------------
+        # Efectivo disponible del broker
+        # ------------------------------------------
+
+        for efectivo in estadisticas["efectivo"]:
+
+            codigo = efectivo["moneda"]
+            moneda = monedas.get(codigo)
+
+            if not moneda:
+                continue
+
+            cantidad = Decimal(
+                str(efectivo["efectivo"])
+            )
+
+            cotizacion = obtener_registro_cotizacion(
+                moneda,
+                fecha_corte,
+            )
+
+            if codigo.upper() == "COP":
+                tasa = Decimal("1")
+                fecha_cotizacion = None
+
+            elif cotizacion:
+                tasa = cotizacion.valor
+                fecha_cotizacion = cotizacion.fecha
+
+            else:
+                tasa = None
+                fecha_cotizacion = None
+
+            if tasa is None:
+                valor_efectivo_cop = None
+                valoracion_completa = False
+
+            else:
+                valor_efectivo_cop = cantidad * tasa
+                saldo_broker += valor_efectivo_cop
+
+            efectivo["valor_actual_cop"] = valor_efectivo_cop
+            efectivo["cotizacion_moneda"] = tasa
+            efectivo["fecha_cotizacion"] = fecha_cotizacion
+
+        saldo_broker_cop += saldo_broker
+
+        # ------------------------------------------
+        # Posiciones de activos del broker
+        # ------------------------------------------
 
         for posicion in estadisticas["activos"]:
 
-            ticker = posicion["ticker"]
-            cantidad = posicion["cantidad"]
+            cantidad = Decimal(
+                str(posicion["cantidad"])
+            )
 
-            # No mostrar posiciones completamente vendidas.
             if cantidad <= ZERO:
                 continue
 
-            activo = activos_por_ticker.setdefault(
-                ticker,
-                {
+            activo = (
+                Activo.objects
+                .select_related("moneda")
+                .filter(pk=posicion["activo_id"])
+                .first()
+            )
+
+            if not activo:
+                valoracion_completa = False
+                continue
+
+            ticker = activo.ticker
+
+            precio = obtener_registro_precio_activo(
+                activo,
+                fecha_corte,
+            )
+
+            cotizacion = obtener_registro_cotizacion(
+                activo.moneda,
+                fecha_corte,
+            )
+
+            precio_actual = precio.precio if precio else None
+            fecha_precio = precio.fecha if precio else None
+
+            if activo.moneda.codigo.upper() == "COP":
+                tasa = Decimal("1")
+                fecha_cotizacion = None
+
+            elif cotizacion:
+                tasa = cotizacion.valor
+                fecha_cotizacion = cotizacion.fecha
+
+            else:
+                tasa = None
+                fecha_cotizacion = None
+
+            # Valor de mercado en moneda original.
+            valor_actual = (
+                cantidad * precio_actual
+                if precio_actual is not None
+                else None
+            )
+
+            # Conversión a pesos colombianos.
+            valor_actual_cop = (
+                valor_actual * tasa
+                if valor_actual is not None and tasa is not None
+                else None
+            )
+
+            if valor_actual_cop is None:
+                valoracion_completa = False
+            else:
+                valor_actual_activos_cop += valor_actual_cop
+
+            costo_cop = Decimal(
+                str(posicion["capital_invertido_cop"])
+            )
+
+            costo = Decimal(
+                str(posicion["capital_invertido"])
+            )
+
+            capital_invertido_cop += costo_cop
+
+            if ticker not in posiciones:
+                posiciones[ticker] = {
+                    "activo_id": activo.id,
                     "ticker": ticker,
+                    "nombre": activo.nombre,
+                    "tipo": activo.tipo,
+                    "moneda": activo.moneda.codigo,
+
                     "cantidad": ZERO,
-                    "capital_invertido_cop": ZERO,
                     "capital_invertido": ZERO,
-                    "moneda": posicion["moneda"],
+                    "capital_invertido_cop": ZERO,
+
+                    "precio_actual": precio_actual,
+                    "fecha_precio": fecha_precio,
+
+                    "cotizacion_moneda": tasa,
+                    "fecha_cotizacion": fecha_cotizacion,
+
+                    "valor_actual": None,
+                    "valor_actual_cop": None,
+
+                    "brokers": [],
                 }
-            )
 
-            activo["cantidad"] += cantidad
+            agregado = posiciones[ticker]
 
-            activo["capital_invertido"] += (
-                posicion["capital_invertido"]
-            )
+            agregado["cantidad"] += cantidad
+            agregado["capital_invertido"] += costo
+            agregado["capital_invertido_cop"] += costo_cop
 
-            activo["capital_invertido_cop"] += (
-                posicion["capital_invertido_cop"]
-            )
+            agregado["brokers"].append(broker.nombre)
+
+            # El precio y la cotización son iguales para el
+            # mismo activo y fecha de corte, independientemente
+            # del broker donde se encuentre.
+
+            if (
+                agregado["precio_actual"] is not None
+                and agregado["cotizacion_moneda"] is not None
+            ):
+                agregado["valor_actual"] = (
+                    agregado["cantidad"]
+                    * agregado["precio_actual"]
+                )
+
+                agregado["valor_actual_cop"] = (
+                    agregado["valor_actual"]
+                    * agregado["cotizacion_moneda"]
+                )
 
             activos_broker.append({
                 "ticker": ticker,
                 "cantidad": cantidad,
-                "capital_invertido_cop": (
-                    posicion["capital_invertido_cop"]
-                ),
+                "capital_invertido_cop": costo_cop,
+                "valor_actual_cop": valor_actual_cop,
             })
 
         detalle_brokers.append({
             "nombre": broker.nombre,
-            "capital_activos_cop": (
-                estadisticas["capital_historico_activos_cop"]
-            ),
-            "capital_efectivo_cop": (
-                estadisticas["capital_historico_efectivo_cop"]
-            ),
-            "capital_total_cop": (
-                estadisticas["capital_historico_total_cop"]
-            ),
+            "saldo_actual_cop": saldo_broker,
             "activos": activos_broker,
         })
 
-    activos = []
-
-    for ticker, posicion in activos_por_ticker.items():
-
-        activo_modelo = (
-            OperacionActivo.objects
-            .filter(
-                activo__ticker=ticker,
-                fecha__lte=fecha_corte,
-            )
-            .select_related("activo")
-            .first()
-        )
-
-        activos.append({
-            **posicion,
-            "nombre": (
-                activo_modelo.activo.nombre
-                if activo_modelo else ticker
-            ),
-            "tipo": (
-                activo_modelo.activo.tipo
-                if activo_modelo else None
-            ),
-        })
+    activos = list(posiciones.values())
 
     activos.sort(
-        key=lambda activo: activo["capital_invertido_cop"],
-        reverse=True
+        key=lambda activo: (
+            activo["valor_actual_cop"] or ZERO
+        ),
+        reverse=True,
     )
 
     return {
-        "capital_activos_cop": capital_activos,
-        "capital_efectivo_cop": capital_efectivo,
-        "capital_total_cop": capital_activos + capital_efectivo,
+        "valor_actual_activos_cop": valor_actual_activos_cop,
+        "capital_invertido_cop": capital_invertido_cop,
+        "saldo_broker_cop": saldo_broker_cop,
+
         "cantidad_activos": len(activos),
+        "valoracion_completa": valoracion_completa,
+
         "activos": activos,
         "brokers": detalle_brokers,
     }
 
 
+
+
+
+
 def estadisticas_inversiones_periodo(fecha_inicio, fecha_corte):
 
-    return {
-        "cdt": estadisticas_cdt_periodo(
-            fecha_inicio,
-            fecha_corte,
-        ),
+    cdt = estadisticas_cdt_periodo(
+        fecha_inicio,
+        fecha_corte,
+    )
 
-        "renta_variable": estadisticas_renta_variable_periodo(
-            fecha_corte
+    activos = estadisticas_renta_variable_periodo(
+        fecha_corte,
+    )
+
+    valor_cdt = cdt["valor_actual"]
+    valor_activos = activos["valor_actual_activos_cop"]
+
+    capital_cdt = cdt["capital_invertido"]
+    capital_activos = activos["capital_invertido_cop"]
+
+    valor_actual = valor_cdt + valor_activos
+
+    capital_invertido = capital_cdt + capital_activos
+
+    distribucion = {
+        "cdt": (
+            valor_cdt / valor_actual * 100
+            if valor_actual > ZERO else ZERO
         ),
+        "activos": (
+            valor_activos / valor_actual * 100
+            if valor_actual > ZERO else ZERO
+        ),
+    }
+
+    return {
+        "general": {
+            "valor_actual": valor_actual,
+            "capital_invertido": capital_invertido,
+            "distribucion": distribucion,
+        },
+
+        "cdt": cdt,
+
+        "activos": {
+            "valor_actual": valor_activos,
+            "capital_invertido": capital_activos,
+            "saldo_broker": activos["saldo_broker_cop"],
+
+            "cantidad_activos": activos["cantidad_activos"],
+            "valoracion_completa": activos["valoracion_completa"],
+
+            "lista": activos["activos"],
+            "brokers": activos["brokers"],
+        },
     }
 
 
